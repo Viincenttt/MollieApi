@@ -56,6 +56,12 @@ namespace Mollie.Api.Models.Chargeback.Response {
         public ChargebackResponseReason? Reason { get; set; }
 
         /// <summary>
+        /// An object with the embedded resources that were requested.
+        /// </summary>
+        [JsonPropertyName("_embedded")]
+        public ChargebackEmbeddedResponse? Embedded { get; set; }
+
+        /// <summary>
         /// An object with several URL objects relevant to the chargeback. Every URL object will contain an href and a type field.
         /// </summary>
         [JsonPropertyName("_links")]

@@ -87,6 +87,66 @@ public static class WebhookEventTypes {
     public const string BalanceTransactionCreated = "balance-transaction.created";
 
     /// <summary>
+    /// An approved draft transfer has been requested for execution.
+    /// </summary>
+    public const string BusinessAccountDraftTransferRequested = "business-account-draft-transfer.requested";
+
+    /// <summary>
+    /// A draft transfer has been executed.
+    /// </summary>
+    public const string BusinessAccountDraftTransferExecuted = "business-account-draft-transfer.executed";
+
+    /// <summary>
+    /// A draft transfer has failed to execute.
+    /// </summary>
+    public const string BusinessAccountDraftTransferFailed = "business-account-draft-transfer.failed";
+
+    /// <summary>
+    /// A business account has been created.
+    /// </summary>
+    public const string BusinessAccountCreated = "business-account.created";
+
+    /// <summary>
+    /// A report has been generated.
+    /// </summary>
+    public const string ReportCompleted = "report.completed";
+
+    /// <summary>
+    /// A report has failed to generate.
+    /// </summary>
+    public const string ReportFailed = "report.failed";
+
+    /// <summary>
+    /// A dispute has been created for a payment.
+    /// </summary>
+    public const string DisputeCreated = "dispute.created";
+
+    /// <summary>
+    /// A dispute has been updated.
+    /// </summary>
+    public const string DisputeUpdated = "dispute.updated";
+
+    /// <summary>
+    /// A dispute has been resolved.
+    /// </summary>
+    public const string DisputeResolved = "dispute.resolved";
+
+    /// <summary>
+    /// An uploaded file has passed validation.
+    /// </summary>
+    public const string FileAccepted = "file.accepted";
+
+    /// <summary>
+    /// An uploaded file has failed validation or security scanning.
+    /// </summary>
+    public const string FileRejected = "file.rejected";
+
+    /// <summary>
+    /// An uploaded file could not be processed.
+    /// </summary>
+    public const string FileFailed = "file.failed";
+
+    /// <summary>
     /// All event types
     /// </summary>
     public const string All = "*";

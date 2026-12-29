@@ -6,6 +6,7 @@ using Mollie.Api.Models.Payment.Request;
 using Mollie.Api.Models.Payment.Response;
 using RichardSzalay.MockHttp;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Shouldly;
@@ -1070,6 +1071,34 @@ public class PaymentClientTests : BaseClientTests {
 
         // Then
         mockHttp.VerifyNoOutstandingExpectation();
+    }
+
+    [Fact]
+    public async Task GetPaymentAsync_EmbedCaptures_CapturesAreRequestedAndDeserialized()
+    {
+        // Given: We make a request to retrieve a payment with embedded captures
+        const string paymentId = "tr_WDqYK6vllg";
+        const string jsonResponse = @"{
+    ""resource"": ""payment"",
+    ""id"": ""tr_WDqYK6vllg"",
+    ""_embedded"": {
+        ""captures"": [{
+            ""resource"": ""capture"",
+            ""id"": ""cpt_4qqhO89gsT""
+        }]
+    }
+}";
+        var mockHttp = CreateMockHttpMessageHandler(HttpMethod.Get, $"{BaseMollieClient.DefaultBaseApiEndPoint}payments/{paymentId}?embed=captures", jsonResponse);
+        HttpClient httpClient = mockHttp.ToHttpClient();
+        var paymentClient = new PaymentClient("abcde", httpClient);
+
+        // When: We send the request
+        var result = await paymentClient.GetPaymentAsync(paymentId, embedCaptures: true);
+
+        // Then
+        mockHttp.VerifyNoOutstandingExpectation();
+        result.Success.ShouldBeTrue();
+        result.Data.Embedded!.Captures!.Single().Id.ShouldBe("cpt_4qqhO89gsT");
     }
 
     [Fact]

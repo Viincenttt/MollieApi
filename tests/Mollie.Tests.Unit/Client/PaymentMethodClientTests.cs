@@ -100,6 +100,21 @@ namespace Mollie.Tests.Unit.Client {
             mockHttp.VerifyNoOutstandingExpectation();
         }
 
+        [Fact]
+        public async Task GetPaymentMethodListAsync_OrderLineCategoriesAreSpecified_QueryStringContainsOrderLineCategories() {
+            // Given: We make a request to retrieve the payment methods for specific line categories
+            var mockHttp = CreateMockHttpMessageHandler(HttpMethod.Get, $"{BaseMollieClient.DefaultBaseApiEndPoint}methods?orderLineCategories=eco%2Cmeal", defaultPaymentMethodJsonResponse);
+            HttpClient httpClient = mockHttp.ToHttpClient();
+            var paymentMethodClient = new PaymentMethodClient("abcde", httpClient);
+
+            // When: We send the request
+            var result = await paymentMethodClient.GetPaymentMethodListAsync(orderLineCategories: [VoucherCategory.Eco, VoucherCategory.Meal]);
+
+            // Then
+            mockHttp.VerifyNoOutstandingExpectation();
+            result.Success.ShouldBeTrue();
+        }
+
         [Theory]
         [InlineData("")]
         [InlineData(" ")]

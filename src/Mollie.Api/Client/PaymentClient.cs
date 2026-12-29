@@ -47,6 +47,7 @@ namespace Mollie.Api.Client {
             bool includeRemainderDetails = false,
             bool embedRefunds = false,
             bool embedChargebacks = false,
+            bool embedCaptures = false,
             CancellationToken cancellationToken = default) {
 
 	        if (testmode) {
@@ -60,7 +61,8 @@ namespace Mollie.Api.Client {
                 includeQrCode: includeQrCode,
                 includeRemainderDetails: includeRemainderDetails,
                 embedRefunds: embedRefunds,
-                embedChargebacks: embedChargebacks
+                embedChargebacks: embedChargebacks,
+                embedCaptures: embedCaptures
             );
 			return await GetAsync<PaymentResponse>(
                 $"payments/{paymentId}{queryParameters.ToQueryString()}",
@@ -153,11 +155,12 @@ namespace Mollie.Api.Client {
             bool includeRemainderDetails = false,
             bool embedRefunds = false,
             bool embedChargebacks = false,
+            bool embedCaptures = false,
             SortDirection? sort = null) {
 
             var result = base.BuildQueryParameters(profileId, testmode);
             result.AddValueIfNotNullOrEmpty("include", BuildIncludeParameter(includeQrCode, includeRemainderDetails));
-            result.AddValueIfNotNullOrEmpty("embed", BuildEmbedParameter(embedRefunds, embedChargebacks));
+            result.AddValueIfNotNullOrEmpty("embed", BuildEmbedParameter(embedRefunds, embedChargebacks, embedCaptures));
             result.AddValueIfNotNullOrEmpty(nameof(sort), sort?.ToString()?.ToLowerInvariant());
             return result;
         }
@@ -169,11 +172,12 @@ namespace Mollie.Api.Client {
             return includeList.ToIncludeParameter();
         }
 
-        private string BuildEmbedParameter(bool embedRefunds = false, bool embedChargebacks = false)
+        private string BuildEmbedParameter(bool embedRefunds = false, bool embedChargebacks = false, bool embedCaptures = false)
         {
             var embedList = new List<string>();
             embedList.AddValueIfTrue("refunds", embedRefunds);
             embedList.AddValueIfTrue("chargebacks", embedChargebacks);
+            embedList.AddValueIfTrue("captures", embedCaptures);
             return embedList.ToIncludeParameter();
         }
     }

@@ -35,6 +35,12 @@ namespace Mollie.Tests.Unit.Client {
      }},
     ""reversedAt"": null,
     ""paymentId"": ""{defaultPaymentId}"",
+    ""_embedded"": {{
+        ""payment"": {{
+            ""resource"": ""payment"",
+            ""id"": ""tr_WDqYK6vllg""
+        }}
+    }},
     ""_links"": {{
         ""self"": {{
             ""href"": ""https://api.mollie.com/v2/payments/tr_WDqYK6vllg/chargebacks/chb_n9z0tp"",
@@ -73,6 +79,7 @@ namespace Mollie.Tests.Unit.Client {
             chargebackResponse.Reason.ShouldNotBeNull();
             chargebackResponse.Reason!.Code.ShouldBe(defaultChargebackReasonCode);
             chargebackResponse.Reason.Description.ShouldBe(defaultChargebackReason);
+            chargebackResponse.Embedded!.Payment!.Id.ShouldBe(defaultPaymentId);
         }
 
         [Theory]

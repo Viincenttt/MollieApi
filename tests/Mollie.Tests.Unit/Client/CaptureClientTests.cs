@@ -39,6 +39,12 @@ namespace Mollie.Tests.Unit.Client {
     ""shipmentId"": ""{defaultShipmentId}"",
     ""settlementId"": ""{defaultSettlementId}"",
     ""status"": ""{defaultStatus}"",
+    ""_embedded"": {{
+        ""payment"": {{
+            ""resource"": ""payment"",
+            ""id"": ""tr_WDqYK6vllg""
+        }}
+    }},
     ""createdAt"": ""2018-08-02T09:29:56+00:00"",
 }}";
 
@@ -126,6 +132,7 @@ namespace Mollie.Tests.Unit.Client {
             captureResponse.Amount.Value.ShouldBe(defaultAmountValue);
             captureResponse.Amount.Currency.ShouldBe(defaultAmountCurrency);
             captureResponse.Status.ShouldBe(defaultStatus);
+            captureResponse.Embedded!.Payment!.Id.ShouldBe(defaultPaymentId);
         }
 
         [Fact]

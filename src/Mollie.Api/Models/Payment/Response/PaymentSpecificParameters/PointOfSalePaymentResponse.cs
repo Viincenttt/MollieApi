@@ -1,4 +1,6 @@
-﻿namespace Mollie.Api.Models.Payment.Response.PaymentSpecificParameters;
+﻿using System;
+
+namespace Mollie.Api.Models.Payment.Response.PaymentSpecificParameters;
 
 public record PointOfSalePaymentResponse : PaymentResponse {
     /// <summary>
@@ -64,6 +66,7 @@ public record PointOfSalePaymentResponseDetails : PaymentResponseDetails {
     /// <summary>
     /// The Point of sale receipt object.
     /// </summary>
+    [Obsolete("Mollie no longer returns the point of sale receipt.")]
     public PointOfSaleReceipt? Receipt { get; set; }
 
     /// <summary>
@@ -73,6 +76,7 @@ public record PointOfSalePaymentResponseDetails : PaymentResponseDetails {
     public string? EntryMode { get; set; }
 }
 
+[Obsolete("Mollie no longer returns the point of sale receipt.")]
 public record PointOfSaleReceipt {
     /// <summary>
     /// A unique code provided by the cardholder’s bank to confirm that the transaction was successfully approved.
@@ -100,6 +104,7 @@ public record PointOfSaleReceipt {
 /// <summary>
 /// The method by which the card was read by the terminal.
 /// </summary>
+[Obsolete("Mollie no longer returns the point of sale receipt.")]
 public static class CardReadMethod {
     public const string IntegratedCircuitCard = "integrated-circuit-card";
     public const string MagneticStripeReader = "magnetic-stripe-reader";
@@ -111,6 +116,7 @@ public static class CardReadMethod {
 /// <summary>
 /// the method used to verify the cardholder's identity.
 /// </summary>
+[Obsolete("Mollie no longer returns the point of sale receipt.")]
 public static class CardVerificationMethod {
     public const string NoCvmRequired = "no-cvm-required";
     public const string OnlinePin = "online-pin";

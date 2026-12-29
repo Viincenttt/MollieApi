@@ -36,6 +36,12 @@ namespace Mollie.Tests.Unit.Client {
          ""bookkeeping_id"": 12345
     }},
     ""paymentId"": ""tr_WDqYK6vllg"",
+    ""_embedded"": {{
+        ""payment"": {{
+            ""resource"": ""payment"",
+            ""id"": ""tr_WDqYK6vllg""
+        }}
+    }},
     ""_links"": {{
         ""self"": {{
             ""href"": ""https://api.mollie.com/v2/payments/tr_WDqYK6vllg/refunds/re_4qqhO89gsT"",
@@ -74,6 +80,7 @@ namespace Mollie.Tests.Unit.Client {
             result.Data.ExternalReference.ShouldNotBeNull();
             result.Data.ExternalReference.Type.ShouldBe(RefundExternalReferenceType.AcquirerReference);
             result.Data.ExternalReference.Id.ShouldBe("123456789012345");
+            result.Data.Embedded!.Payment!.Id.ShouldBe("tr_WDqYK6vllg");
         }
 
         [Theory]
