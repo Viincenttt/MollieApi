@@ -25,10 +25,11 @@ namespace Mollie.Api.Client
         }
 
         public async Task<MollieResult<CaptureResponse>> GetCaptureAsync(
-            string paymentId, string captureId, bool testmode = false, CancellationToken cancellationToken = default) {
+            string paymentId, string captureId, bool testmode = false, bool embedPayment = false, CancellationToken cancellationToken = default) {
             ValidateRequiredUrlParameter(nameof(paymentId), paymentId);
             ValidateRequiredUrlParameter(nameof(captureId), captureId);
             var queryParameters = BuildQueryParameters(testmode: testmode);
+            queryParameters.AddValueIfNotNullOrEmpty("embed", embedPayment ? "payment" : null);
             return await GetAsync<CaptureResponse>(
                     $"payments/{paymentId}/captures/{captureId}{queryParameters.ToQueryString()}", cancellationToken: cancellationToken)
                 .ConfigureAwait(false);
@@ -41,9 +42,10 @@ namespace Mollie.Api.Client
         }
 
         public async Task<MollieResult<ListResponse<CaptureResponse>>> GetCaptureListAsync(
-            string paymentId, bool testmode = false, CancellationToken cancellationToken = default) {
+            string paymentId, bool testmode = false, bool embedPayment = false, CancellationToken cancellationToken = default) {
             ValidateRequiredUrlParameter(nameof(paymentId), paymentId);
             var queryParameters = BuildQueryParameters(testmode: testmode);
+            queryParameters.AddValueIfNotNullOrEmpty("embed", embedPayment ? "payment" : null);
             return await GetAsync<ListResponse<CaptureResponse>>(
                     $"payments/{paymentId}/captures{queryParameters.ToQueryString()}",
                     cancellationToken: cancellationToken)

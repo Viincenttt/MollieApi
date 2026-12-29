@@ -35,6 +35,12 @@ namespace Mollie.Tests.Unit.Client {
      }},
     ""reversedAt"": null,
     ""paymentId"": ""{defaultPaymentId}"",
+    ""_embedded"": {{
+        ""payment"": {{
+            ""resource"": ""payment"",
+            ""id"": ""tr_WDqYK6vllg""
+        }}
+    }},
     ""_links"": {{
         ""self"": {{
             ""href"": ""https://api.mollie.com/v2/payments/tr_WDqYK6vllg/chargebacks/chb_n9z0tp"",
@@ -73,12 +79,14 @@ namespace Mollie.Tests.Unit.Client {
             chargebackResponse.Reason.ShouldNotBeNull();
             chargebackResponse.Reason!.Code.ShouldBe(defaultChargebackReasonCode);
             chargebackResponse.Reason.Description.ShouldBe(defaultChargebackReason);
+            chargebackResponse.Embedded!.Payment!.Id.ShouldBe(defaultPaymentId);
         }
 
         [Theory]
-        [InlineData(false, "")]
-        [InlineData(true, "?testmode=true")]
-        public async Task GetOrderRefundListAsync_QueryParameterOptions_CorrectParametersAreAdded(bool testmode, string expectedQueryString) {
+        [InlineData(false, false, "")]
+        [InlineData(true, false, "?testmode=true")]
+        [InlineData(false, true, "?embed=payment")]
+        public async Task GetOrderRefundListAsync_QueryParameterOptions_CorrectParametersAreAdded(bool testmode, bool embedPayment, string expectedQueryString) {
             // Given: we retrieve the chargeback by id and payment id
             var mockHttp = new MockHttpMessageHandler();
             mockHttp.When($"{BaseMollieClient.DefaultBaseApiEndPoint}payments/{defaultPaymentId}/chargebacks/{defaultChargebackId}{expectedQueryString}")
@@ -87,18 +95,20 @@ namespace Mollie.Tests.Unit.Client {
             ChargebackClient chargebackClient = new ChargebackClient("abcde", httpClient);
 
             // When: We send the request
-            await chargebackClient.GetChargebackAsync(defaultPaymentId, defaultChargebackId, testmode);
+            var result = await chargebackClient.GetChargebackAsync(defaultPaymentId, defaultChargebackId, testmode, embedPayment);
 
             // Then
             mockHttp.VerifyNoOutstandingRequest();
+            result.Success.ShouldBeTrue();
         }
 
         [Theory]
-        [InlineData(null, null, false, "")]
-        [InlineData("from", null, false, "?from=from")]
-        [InlineData("from", 50, false, "?from=from&limit=50")]
-        [InlineData(null, null, true, "?testmode=true")]
-        public async Task GetChargebacksListAsync_FromLimitTestmodeQueryParameterOptions_CorrectParametersAreAdded(string? from, int? limit, bool testmode, string expectedQueryString) {
+        [InlineData(null, null, false, false, "")]
+        [InlineData("from", null, false, false, "?from=from")]
+        [InlineData("from", 50, false, false, "?from=from&limit=50")]
+        [InlineData(null, null, true, false, "?testmode=true")]
+        [InlineData(null, null, false, true, "?embed=payment")]
+        public async Task GetChargebacksListAsync_FromLimitTestmodeQueryParameterOptions_CorrectParametersAreAdded(string? from, int? limit, bool testmode, bool embedPayment, string expectedQueryString) {
             // Given: we retrieve the chargeback by id and payment id
             var mockHttp = new MockHttpMessageHandler();
             mockHttp.When($"{BaseMollieClient.DefaultBaseApiEndPoint}payments/{defaultPaymentId}/chargebacks{expectedQueryString}")
@@ -107,17 +117,19 @@ namespace Mollie.Tests.Unit.Client {
             ChargebackClient chargebackClient = new ChargebackClient("abcde", httpClient);
 
             // When: We send the request
-            await chargebackClient.GetChargebackListAsync(defaultPaymentId, from, limit, testmode);
+            var result = await chargebackClient.GetChargebackListAsync(defaultPaymentId, from, limit, testmode, embedPayment);
 
             // Then
             mockHttp.VerifyNoOutstandingRequest();
+            result.Success.ShouldBeTrue();
         }
 
         [Theory]
-        [InlineData(null, false, "")]
-        [InlineData("profileId", false, "?profileId=profileId")]
-        [InlineData("profileId", true, "?profileId=profileId&testmode=true")]
-        public async Task GetChargebacksListAsync_ProfileTestModeQueryParameterOptions_CorrectParametersAreAdded(string? profileId, bool testmode, string expectedQueryString) {
+        [InlineData(null, false, false, "")]
+        [InlineData("profileId", false, false, "?profileId=profileId")]
+        [InlineData("profileId", true, false, "?profileId=profileId&testmode=true")]
+        [InlineData(null, false, true, "?embed=payment")]
+        public async Task GetChargebacksListAsync_ProfileTestModeQueryParameterOptions_CorrectParametersAreAdded(string? profileId, bool testmode, bool embedPayment, string expectedQueryString) {
             // Given: we retrieve the chargeback by id and payment id
             var mockHttp = new MockHttpMessageHandler();
             mockHttp.When($"{BaseMollieClient.DefaultBaseApiEndPoint}chargebacks{expectedQueryString}")
@@ -126,10 +138,11 @@ namespace Mollie.Tests.Unit.Client {
             ChargebackClient chargebackClient = new ChargebackClient("abcde", httpClient);
 
             // When: We send the request
-            await chargebackClient.GetChargebackListAsync(profileId, testmode);
+            var result = await chargebackClient.GetChargebackListAsync(profileId, testmode, embedPayment);
 
             // Then
             mockHttp.VerifyNoOutstandingRequest();
+            result.Success.ShouldBeTrue();
         }
 
         [Theory]

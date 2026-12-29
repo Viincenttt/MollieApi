@@ -68,6 +68,12 @@ namespace Mollie.Api.Models.Capture.Response
         public string? Metadata { get; set; }
 
         /// <summary>
+        /// An object with the embedded resources that were requested.
+        /// </summary>
+        [JsonPropertyName("_embedded")]
+        public CaptureEmbeddedResponse? Embedded { get; set; }
+
+        /// <summary>
         /// The optional metadata you provided upon capture creation. Metadata can for example be used to link an bookkeeping ID to a capture.
         /// </summary>
         [JsonPropertyName("_links")]

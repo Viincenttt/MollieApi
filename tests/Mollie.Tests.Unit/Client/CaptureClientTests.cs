@@ -39,6 +39,12 @@ namespace Mollie.Tests.Unit.Client {
     ""shipmentId"": ""{defaultShipmentId}"",
     ""settlementId"": ""{defaultSettlementId}"",
     ""status"": ""{defaultStatus}"",
+    ""_embedded"": {{
+        ""payment"": {{
+            ""resource"": ""payment"",
+            ""id"": ""tr_WDqYK6vllg""
+        }}
+    }},
     ""createdAt"": ""2018-08-02T09:29:56+00:00"",
 }}";
 
@@ -69,9 +75,10 @@ namespace Mollie.Tests.Unit.Client {
 }}";
 
         [Theory]
-        [InlineData(true, "?testmode=true")]
-        [InlineData(false, "")]
-        public async Task GetCaptureAsync_CorrectQueryParametersAreAdded(bool testmode, string expectedQueryString) {
+        [InlineData(true, false, "?testmode=true")]
+        [InlineData(false, true, "?embed=payment")]
+        [InlineData(false, false, "")]
+        public async Task GetCaptureAsync_CorrectQueryParametersAreAdded(bool testmode, bool embedPayment, string expectedQueryString) {
             // Given: We make a request to retrieve a capture
             const string paymentId = "payment-id";
             const string captureId = "capture-id";
@@ -80,16 +87,18 @@ namespace Mollie.Tests.Unit.Client {
             CaptureClient captureClient = new CaptureClient("abcde", httpClient);
 
             // When: We send the request
-            await captureClient.GetCaptureAsync(paymentId, captureId, testmode);
+            var result = await captureClient.GetCaptureAsync(paymentId, captureId, testmode, embedPayment);
 
             // Then
             mockHttp.VerifyNoOutstandingRequest();
+            result.Success.ShouldBeTrue();
         }
 
         [Theory]
-        [InlineData(true, "?testmode=true")]
-        [InlineData(false, "")]
-        public async Task GetCapturesListAsync_CorrectQueryParametersAreAdded(bool testmode, string expectedQueryString) {
+        [InlineData(true, false, "?testmode=true")]
+        [InlineData(false, true, "?embed=payment")]
+        [InlineData(false, false, "")]
+        public async Task GetCapturesListAsync_CorrectQueryParametersAreAdded(bool testmode, bool embedPayment, string expectedQueryString) {
             // Given: We make a request to retrieve a capture
             const string paymentId = "payment-id";
             var mockHttp = CreateMockHttpMessageHandler(HttpMethod.Get, $"{BaseMollieClient.DefaultBaseApiEndPoint}payments/{paymentId}/captures{expectedQueryString}", defaultCaptureJsonResponse);
@@ -97,10 +106,11 @@ namespace Mollie.Tests.Unit.Client {
             CaptureClient captureClient = new CaptureClient("abcde", httpClient);
 
             // When: We send the request
-            await captureClient.GetCaptureListAsync(paymentId, testmode);
+            var result = await captureClient.GetCaptureListAsync(paymentId, testmode, embedPayment);
 
             // Then
             mockHttp.VerifyNoOutstandingRequest();
+            result.Success.ShouldBeTrue();
         }
 
         [Fact]
@@ -126,6 +136,7 @@ namespace Mollie.Tests.Unit.Client {
             captureResponse.Amount.Value.ShouldBe(defaultAmountValue);
             captureResponse.Amount.Currency.ShouldBe(defaultAmountCurrency);
             captureResponse.Status.ShouldBe(defaultStatus);
+            captureResponse.Embedded!.Payment!.Id.ShouldBe(defaultPaymentId);
         }
 
         [Fact]

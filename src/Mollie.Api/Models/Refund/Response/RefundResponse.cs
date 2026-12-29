@@ -92,6 +92,12 @@ namespace Mollie.Api.Models.Refund.Response {
         public DateTimeOffset? CreatedAt { get; set; }
 
         /// <summary>
+        /// An object with the embedded resources that were requested.
+        /// </summary>
+        [JsonPropertyName("_embedded")]
+        public RefundEmbeddedResponse? Embedded { get; set; }
+
+        /// <summary>
         /// An object with several URL objects relevant to the refund. Every URL object will contain an href and a type field.
         /// </summary>
         [JsonPropertyName("_links")]

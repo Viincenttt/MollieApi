@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
@@ -80,6 +81,7 @@ namespace Mollie.Api.Client
             Resource? resource = null,
             string? billingCountry = null,
             string? includeWallets = null,
+            IEnumerable<string>? orderLineCategories = null,
             CancellationToken cancellationToken = default) {
 
             Dictionary<string, string> queryParameters = BuildQueryParameters(
@@ -91,7 +93,8 @@ namespace Mollie.Api.Client
                profileId: profileId,
                testmode: testmode,
                billingCountry: billingCountry,
-               includeWallets: includeWallets);
+               includeWallets: includeWallets,
+               orderLineCategories: orderLineCategories);
 
             return await GetListAsync<ListResponse<PaymentMethodResponse>>(
                 "methods", null, null, queryParameters,
@@ -115,7 +118,8 @@ namespace Mollie.Api.Client
             Resource? resource = null,
             string? currency = null,
             string? billingCountry = null,
-            string? includeWallets = null) {
+            string? includeWallets = null,
+            IEnumerable<string>? orderLineCategories = null) {
 
             var result = base.BuildQueryParameters(profileId, testmode);
             result.AddValueIfNotNullOrEmpty(nameof(sequenceType), sequenceType?.ToLower());
@@ -127,6 +131,7 @@ namespace Mollie.Api.Client
             result.AddValueIfNotNullOrEmpty(nameof(currency), currency);
             result.AddValueIfNotNullOrEmpty(nameof(billingCountry), billingCountry);
             result.AddValueIfNotNullOrEmpty(nameof(includeWallets), includeWallets);
+            result.AddValueIfNotNullOrEmpty(nameof(orderLineCategories), orderLineCategories?.ToList().ToIncludeParameter());
             return result;
         }
 

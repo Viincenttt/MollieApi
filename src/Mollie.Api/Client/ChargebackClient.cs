@@ -22,26 +22,29 @@ namespace Mollie.Api.Client {
             : base(options, mollieSecretManager, httpClient) {
         }
 
-        public async Task<MollieResult<ChargebackResponse>> GetChargebackAsync(string paymentId, string chargebackId, bool testmode = false, CancellationToken cancellationToken = default) {
+        public async Task<MollieResult<ChargebackResponse>> GetChargebackAsync(string paymentId, string chargebackId, bool testmode = false, bool embedPayment = false, CancellationToken cancellationToken = default) {
             ValidateRequiredUrlParameter(nameof(paymentId), paymentId);
             ValidateRequiredUrlParameter(nameof(chargebackId), chargebackId);
             var queryParameters = BuildQueryParameters(testmode: testmode);
+            queryParameters.AddValueIfNotNullOrEmpty("embed", embedPayment ? "payment" : null);
             return await GetAsync<ChargebackResponse>(
                     $"payments/{paymentId}/chargebacks/{chargebackId}{queryParameters.ToQueryString()}",
                     cancellationToken)
                 .ConfigureAwait(false);
         }
 
-        public async Task<MollieResult<ListResponse<ChargebackResponse>>> GetChargebackListAsync(string paymentId, string? from = null, int? limit = null, bool testmode = false, CancellationToken cancellationToken = default) {
+        public async Task<MollieResult<ListResponse<ChargebackResponse>>> GetChargebackListAsync(string paymentId, string? from = null, int? limit = null, bool testmode = false, bool embedPayment = false, CancellationToken cancellationToken = default) {
             ValidateRequiredUrlParameter(nameof(paymentId), paymentId);
             var queryParameters = BuildQueryParameters(testmode: testmode);
+            queryParameters.AddValueIfNotNullOrEmpty("embed", embedPayment ? "payment" : null);
             return await GetListAsync<ListResponse<ChargebackResponse>>(
                     $"payments/{paymentId}/chargebacks", from, limit, queryParameters, cancellationToken)
                 .ConfigureAwait(false);
         }
 
-        public async Task<MollieResult<ListResponse<ChargebackResponse>>> GetChargebackListAsync(string? profileId = null, bool testmode = false, CancellationToken cancellationToken = default) {
+        public async Task<MollieResult<ListResponse<ChargebackResponse>>> GetChargebackListAsync(string? profileId = null, bool testmode = false, bool embedPayment = false, CancellationToken cancellationToken = default) {
             var queryParameters = BuildQueryParameters(profileId, testmode);
+            queryParameters.AddValueIfNotNullOrEmpty("embed", embedPayment ? "payment" : null);
             return await GetListAsync<ListResponse<ChargebackResponse>>(
                 "chargebacks", null, null, queryParameters, cancellationToken)
                 .ConfigureAwait(false);

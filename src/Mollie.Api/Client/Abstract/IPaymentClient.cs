@@ -35,6 +35,7 @@ namespace Mollie.Api.Client.Abstract {
         /// </param>
         /// <param name="embedRefunds">Include all refunds created for the payment.</param>
         /// <param name="embedChargebacks"> Include all chargebacks issued for the payment.</param>
+        /// <param name="embedCaptures">Include all captures created for the payment.</param>
         /// <param name="cancellationToken">A cancellation token that can be used to cancel the request.</param>
         /// <returns></returns>
         Task<MollieResult<PaymentResponse>> GetPaymentAsync(
@@ -44,6 +45,7 @@ namespace Mollie.Api.Client.Abstract {
             bool includeRemainderDetails = false,
             bool embedRefunds = false,
             bool embedChargebacks = false,
+            bool embedCaptures = false,
             CancellationToken cancellationToken = default);
 
         /// <summary>

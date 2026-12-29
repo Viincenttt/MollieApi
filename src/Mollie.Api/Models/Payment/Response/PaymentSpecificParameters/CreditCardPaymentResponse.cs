@@ -158,6 +158,9 @@
         public const string AuthenticationRequired = "authentication_required";
         public const string AuthenticationAbandoned = "authentication_abandoned";
         public const string AuthenticationUnavailableAcs = "authentication_unavailable_acs";
+        public const string InvalidAccount = "invalid_account";
+        public const string ShopperBlockedCard = "shopper_blocked_card";
+        public const string PproUnknownReason = "Unknown reason";
     }
 
     /// <summary>

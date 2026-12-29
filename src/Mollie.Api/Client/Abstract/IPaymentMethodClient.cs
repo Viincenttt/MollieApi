@@ -1,4 +1,5 @@
-﻿using System.Threading;
+﻿using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using Mollie.Api.Models;
 using Mollie.Api.Models.List.Response;
@@ -36,6 +37,7 @@ namespace Mollie.Api.Client.Abstract {
             Resource? resource = null,
             string? billingCountry = null,
             string? includeWallets = null,
+            IEnumerable<string>? orderLineCategories = null,
             CancellationToken cancellationToken = default);
 
         Task<MollieResult<PaymentMethodResponse>> GetPaymentMethodAsync(UrlObjectLink<PaymentMethodResponse> url,

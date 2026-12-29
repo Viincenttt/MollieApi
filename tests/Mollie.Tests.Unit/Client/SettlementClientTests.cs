@@ -96,8 +96,8 @@ namespace Mollie.Tests.Unit.Client {
             settlementResponse.Periods[2018][4].Costs[0].Description.ShouldBe("iDEAL");
             settlementResponse.Periods[2018][4].Costs[0].Method.ShouldBe("ideal");
             settlementResponse.Periods[2018][4].Costs[0].Count.ShouldBe(6);
-            settlementResponse.Periods[2018][4].Costs[0].Rate.Fixed.Value.ShouldBe(0.3500m);
-            settlementResponse.Periods[2018][4].Costs[0].Rate.Fixed.Currency.ShouldBe("EUR");
+            settlementResponse.Periods[2018][4].Costs[0].Rate.Fixed!.Value.ShouldBe(0.3500m);
+            settlementResponse.Periods[2018][4].Costs[0].Rate.Fixed!.Currency.ShouldBe("EUR");
             settlementResponse.Periods[2018][4].Costs[0].Rate.Percentage.ShouldBeNull();
             settlementResponse.Periods[2018][4].Costs[0].AmountNet.Value.ShouldBe(2.1000m);
             settlementResponse.Periods[2018][4].Costs[0].AmountNet.Currency.ShouldBe("EUR");
@@ -108,8 +108,7 @@ namespace Mollie.Tests.Unit.Client {
             settlementResponse.Periods[2018][4].Costs[1].Description.ShouldBe("Refunds iDEAL");
             settlementResponse.Periods[2018][4].Costs[1].Method.ShouldBe("refund");
             settlementResponse.Periods[2018][4].Costs[1].Count.ShouldBe(2);
-            settlementResponse.Periods[2018][4].Costs[1].Rate.Fixed.Value.ShouldBe(0.2500m);
-            settlementResponse.Periods[2018][4].Costs[1].Rate.Fixed.Currency.ShouldBe("EUR");
+            settlementResponse.Periods[2018][4].Costs[1].Rate.Fixed.ShouldBeNull();
             settlementResponse.Periods[2018][4].Costs[1].Rate.Percentage.ShouldBeNull();
             settlementResponse.Periods[2018][4].Costs[1].AmountNet.Value.ShouldBe(0.5000m);
             settlementResponse.Periods[2018][4].Costs[1].AmountNet.Currency.ShouldBe("EUR");
@@ -584,10 +583,7 @@ namespace Mollie.Tests.Unit.Client {
                         ""method"": ""refund"",
                         ""count"": 2,
                         ""rate"": {{
-                            ""fixed"": {{
-                                ""value"": ""0.2500"",
-                                ""currency"": ""EUR""
-                            }},
+                            ""fixed"": null,
                             ""percentage"": null
                         }},
                         ""amountNet"": {{
