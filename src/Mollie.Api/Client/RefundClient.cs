@@ -40,8 +40,9 @@ namespace Mollie.Api.Client {
         }
 
         public async Task<MollieResult<ListResponse<RefundResponse>>> GetRefundListAsync(
-            string? from = null, int? limit = null, bool testmode = false, CancellationToken cancellationToken = default) {
+            string? from = null, int? limit = null, bool testmode = false, bool embedPayment = false, CancellationToken cancellationToken = default) {
             var queryParameters = BuildQueryParameters(testmode: testmode);
+            queryParameters.AddValueIfNotNullOrEmpty("embed", embedPayment ? "payment" : null);
 
             return await GetListAsync<ListResponse<RefundResponse>>(
                 "refunds", from, limit, queryParameters, cancellationToken: cancellationToken)
@@ -49,9 +50,10 @@ namespace Mollie.Api.Client {
         }
 
         public async Task<MollieResult<ListResponse<RefundResponse>>> GetPaymentRefundListAsync(
-            string paymentId, string? from = null, int? limit = null, bool testmode = false, CancellationToken cancellationToken = default) {
+            string paymentId, string? from = null, int? limit = null, bool testmode = false, bool embedPayment = false, CancellationToken cancellationToken = default) {
             ValidateRequiredUrlParameter(nameof(paymentId), paymentId);
             var queryParameters = BuildQueryParameters(testmode: testmode);
+            queryParameters.AddValueIfNotNullOrEmpty("embed", embedPayment ? "payment" : null);
 
             return await GetListAsync<ListResponse<RefundResponse>>(
                 $"payments/{paymentId}/refunds", from, limit, queryParameters, cancellationToken: cancellationToken)
@@ -68,10 +70,11 @@ namespace Mollie.Api.Client {
         }
 
         public async Task<MollieResult<RefundResponse>> GetPaymentRefundAsync(
-            string paymentId, string refundId, bool testmode = false, CancellationToken cancellationToken = default) {
+            string paymentId, string refundId, bool testmode = false, bool embedPayment = false, CancellationToken cancellationToken = default) {
             ValidateRequiredUrlParameter(nameof(paymentId), paymentId);
             ValidateRequiredUrlParameter(nameof(refundId), refundId);
             var queryParameters = BuildQueryParameters(testmode: testmode);
+            queryParameters.AddValueIfNotNullOrEmpty("embed", embedPayment ? "payment" : null);
             return await GetAsync<RefundResponse>(
                 $"payments/{paymentId}/refunds/{refundId}{queryParameters.ToQueryString()}", cancellationToken: cancellationToken)
                 .ConfigureAwait(false);

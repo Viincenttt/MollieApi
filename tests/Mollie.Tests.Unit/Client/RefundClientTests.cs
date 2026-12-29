@@ -59,10 +59,11 @@ namespace Mollie.Tests.Unit.Client {
 }}";
 
         [Theory]
-        [InlineData("payments/paymentId/refunds/refundId", null)]
-        [InlineData("payments/paymentId/refunds/refundId", false)]
-        [InlineData("payments/paymentId/refunds/refundId?testmode=true", true)]
-        public async Task GetRefundAsync_TestModeParameterCase_QueryStringOnlyContainsTestModeParameterIfTrue(string expectedUrl, bool? testModeParameter) {
+        [InlineData("payments/paymentId/refunds/refundId", null, false)]
+        [InlineData("payments/paymentId/refunds/refundId", false, false)]
+        [InlineData("payments/paymentId/refunds/refundId?testmode=true", true, false)]
+        [InlineData("payments/paymentId/refunds/refundId?embed=payment", null, true)]
+        public async Task GetRefundAsync_TestModeParameterCase_QueryStringOnlyContainsTestModeParameterIfTrue(string expectedUrl, bool? testModeParameter, bool embedPayment) {
             // Given: We make a request to retrieve a payment without wanting any extra data
             bool testMode = testModeParameter ?? false;
             var mockHttp = CreateMockHttpMessageHandler(HttpMethod.Get, $"{BaseMollieClient.DefaultBaseApiEndPoint}{expectedUrl}", defaultGetRefundResponse);
@@ -70,7 +71,7 @@ namespace Mollie.Tests.Unit.Client {
             using var refundClient = new RefundClient("abcde", httpClient);
 
             // When: We send the request
-            var result = await refundClient.GetPaymentRefundAsync("paymentId", "refundId", testmode: testMode);
+            var result = await refundClient.GetPaymentRefundAsync("paymentId", "refundId", testmode: testMode, embedPayment: embedPayment);
 
             // Then
             mockHttp.VerifyNoOutstandingExpectation();
@@ -81,6 +82,27 @@ namespace Mollie.Tests.Unit.Client {
             result.Data.ExternalReference.Type.ShouldBe(RefundExternalReferenceType.AcquirerReference);
             result.Data.ExternalReference.Id.ShouldBe("123456789012345");
             result.Data.Embedded!.Payment!.Id.ShouldBe("tr_WDqYK6vllg");
+        }
+
+        [Fact]
+        public async Task GetRefundLists_EmbedPayment_QueryStringContainsEmbedParameter() {
+            // Given: We make requests to retrieve refunds with the payment embedded
+            const string emptyListResponse = @"{ ""count"": 0, ""_embedded"": { ""refunds"": [] } }";
+            var mockHttp = new MockHttpMessageHandler();
+            mockHttp.Expect(HttpMethod.Get, $"{BaseMollieClient.DefaultBaseApiEndPoint}payments/paymentId/refunds?embed=payment")
+                .Respond("application/json", emptyListResponse);
+            mockHttp.Expect(HttpMethod.Get, $"{BaseMollieClient.DefaultBaseApiEndPoint}refunds?embed=payment")
+                .Respond("application/json", emptyListResponse);
+            using var refundClient = new RefundClient("abcde", mockHttp.ToHttpClient());
+
+            // When: We send the requests
+            var paymentRefunds = await refundClient.GetPaymentRefundListAsync("paymentId", embedPayment: true);
+            var allRefunds = await refundClient.GetRefundListAsync(embedPayment: true);
+
+            // Then
+            mockHttp.VerifyNoOutstandingExpectation();
+            paymentRefunds.Success.ShouldBeTrue();
+            allRefunds.Success.ShouldBeTrue();
         }
 
         [Theory]
