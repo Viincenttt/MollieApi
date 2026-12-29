@@ -6,6 +6,7 @@ using Mollie.Api.Client.Abstract;
 using Mollie.Api.Framework;
 using Mollie.Api.Framework.Authentication;
 using Mollie.Api.Framework.Authentication.Abstract;
+using Mollie.Api.Framework.RequestSigning;
 using Mollie.Api.Options;
 using Polly;
 
@@ -39,46 +40,47 @@ namespace Mollie.Api {
             };
             services.AddSingleton(mollieClientOptions);
 
-            RegisterMollieApiClient<IBalanceClient, BalanceClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IDelayedRoutingClient, DelayedRoutingClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<ICaptureClient, CaptureClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IChargebackClient, ChargebackClient>(services, mollieOptions.RetryPolicy);
+            RegisterMollieApiClient<IBalanceClient, BalanceClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IDelayedRoutingClient, DelayedRoutingClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<ICaptureClient, CaptureClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IChargebackClient, ChargebackClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
             RegisterMollieApiClient<IConnectClient, ConnectClient>(services,  mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<ICustomerClient, CustomerClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IInvoiceClient, InvoiceClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IMandateClient, MandateClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IOnboardingClient, OnboardingClient>(services, mollieOptions.RetryPolicy);
+            RegisterMollieApiClient<ICustomerClient, CustomerClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IInvoiceClient, InvoiceClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IMandateClient, MandateClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IOnboardingClient, OnboardingClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
 #pragma warning disable CS0618
-            RegisterMollieApiClient<IOrderClient, OrderClient>(services, mollieOptions.RetryPolicy);
+            RegisterMollieApiClient<IOrderClient, OrderClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
 #pragma warning restore CS0618
-            RegisterMollieApiClient<IOrganizationClient, OrganizationClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IPaymentClient, PaymentClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IPaymentLinkClient, PaymentLinkClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IPaymentMethodClient, PaymentMethodClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IPermissionClient, PermissionClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IProfileClient, ProfileClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IRefundClient, RefundClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<ISettlementClient, SettlementClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<ISessionClient, SessionClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IShipmentClient, ShipmentClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<ISubscriptionClient, SubscriptionClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<ITerminalClient, TerminalClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IClientLinkClient, ClientLinkClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IWalletClient, WalletClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IClientClient, ClientClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<ICapabilityClient, CapabilityClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<ISalesInvoiceClient, SalesInvoiceClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IWebhookClient, WebhookClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IWebhookEventClient, WebhookEventClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IBalanceTransferClient, BalanceTransferClient>(services, mollieOptions.RetryPolicy);
-            RegisterMollieApiClient<IPayoutClient, PayoutClient>(services, mollieOptions.RetryPolicy);
+            RegisterMollieApiClient<IOrganizationClient, OrganizationClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IPaymentClient, PaymentClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IPaymentLinkClient, PaymentLinkClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IPaymentMethodClient, PaymentMethodClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IPermissionClient, PermissionClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IProfileClient, ProfileClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IRefundClient, RefundClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<ISettlementClient, SettlementClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<ISessionClient, SessionClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IShipmentClient, ShipmentClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<ISubscriptionClient, SubscriptionClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<ITerminalClient, TerminalClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IClientLinkClient, ClientLinkClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IWalletClient, WalletClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IClientClient, ClientClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<ICapabilityClient, CapabilityClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<ISalesInvoiceClient, SalesInvoiceClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IWebhookClient, WebhookClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IWebhookEventClient, WebhookEventClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IBalanceTransferClient, BalanceTransferClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
+            RegisterMollieApiClient<IPayoutClient, PayoutClient>(services, mollieOptions.RetryPolicy, mollieOptions.RequestSigner);
 
             return services;
         }
 
         static void RegisterMollieApiClient<TInterface, TImplementation>(
             IServiceCollection services,
-            Action<ResiliencePipelineBuilder<HttpResponseMessage>>? retryPolicy = null)
+            Action<ResiliencePipelineBuilder<HttpResponseMessage>>? retryPolicy = null,
+            IMollieRequestSigner? requestSigner = null)
             where TInterface : class
             where TImplementation : class, TInterface {
 
@@ -88,6 +90,11 @@ namespace Mollie.Api {
                 retryPolicy(pipelineBuilder);
                 ResiliencePipeline<HttpResponseMessage> pipeline = pipelineBuilder.Build();
                 clientBuilder.AddHttpMessageHandler(() => new ResiliencePipelineHandler(pipeline));
+            }
+
+            // Added after the retry policy, so that every retry gets a new signature
+            if (requestSigner != null) {
+                clientBuilder.AddHttpMessageHandler(() => new MollieRequestSigningHandler(requestSigner));
             }
         }
     }

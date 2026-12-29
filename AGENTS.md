@@ -6,12 +6,13 @@ This document describes the project structure, conventions, and guidelines for A
 
 ## Project Overview
 
-This is an open-source .NET library that wraps the [Mollie REST API](https://docs.mollie.com/). It is published as two NuGet packages:
+This is an open-source .NET library that wraps the [Mollie REST API](https://docs.mollie.com/). It is published as three NuGet packages:
 
 | Package | Path | Purpose |
 |---|---|---|
 | `Mollie.Api` | `src/Mollie.Api` | Core API client library targeting `netstandard2.0`, `net8.0` and `net10.0`. Ships the `Mollie.Api.Analyzers` Roslyn analyzers inside the package |
 | `Mollie.Api.AspNet` | `src/Mollie.Api.AspNet` | ASP.NET-specific webhook helpers |
+| `Mollie.Api.RequestSigning` | `src/Mollie.Api.RequestSigning` | Signs requests with an Ed25519 private key. Separate package because of its BouncyCastle dependency |
 
 Tests live under `tests/` and samples under `samples/Mollie.WebApplication.Blazor`.
 
@@ -33,6 +34,7 @@ src/
   Mollie.Api.Analyzers/ # Roslyn analyzers (e.g. MOLLIE001), packed into the Mollie.Api package
   Mollie.Api.AspNet/
     Webhooks/        # Model binders and signature filter
+  Mollie.Api.RequestSigning/ # Ed25519RequestSigner and UseRequestSigning, the only project that uses BouncyCastle
 tests/
   Mollie.Tests.Unit/
     Client/          # One test class per client

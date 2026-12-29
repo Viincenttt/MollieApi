@@ -23,6 +23,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Mollie.Api.Analyzers\Mollie.Api.Analyzers.csproj" />
     <ProjectReference Include="..\..\src\Mollie.Api\Mollie.Api.csproj" />
+    <ProjectReference Include="..\..\src\Mollie.Api.RequestSigning\Mollie.Api.RequestSigning.csproj" />
   </ItemGroup>
 
 </Project>

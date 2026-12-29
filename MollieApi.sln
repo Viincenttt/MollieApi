@@ -19,6 +19,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mollie.Api.AspNet", "src\Mo
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mollie.Api.Analyzers", "src\Mollie.Api.Analyzers\Mollie.Api.Analyzers.csproj", "{982D7F92-7165-4962-B187-CD3A5881CACD}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mollie.Api.RequestSigning", "src\Mollie.Api.RequestSigning\Mollie.Api.RequestSigning.csproj", "{BF644FA1-1F7B-4A28-AF87-C64070A3C5D2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -49,6 +51,10 @@ Global
 		{982D7F92-7165-4962-B187-CD3A5881CACD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{982D7F92-7165-4962-B187-CD3A5881CACD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{982D7F92-7165-4962-B187-CD3A5881CACD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BF644FA1-1F7B-4A28-AF87-C64070A3C5D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BF644FA1-1F7B-4A28-AF87-C64070A3C5D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BF644FA1-1F7B-4A28-AF87-C64070A3C5D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BF644FA1-1F7B-4A28-AF87-C64070A3C5D2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -135,6 +135,9 @@ public Task<ActionResult> WebhookWithSpecificType([FromMollieWebhook] FullWebhoo
 
 For more information about webhooks, take a look at the [full webhook documentation](https://github.com/Viincenttt/MollieApi/blob/development/docs/01.-Getting-started.md#webhooks).
 
+### Request signing
+Mollie can require that your requests are signed with your own private key. Install the `Mollie.Api.RequestSigning` NuGet package to sign every request automatically. For more information, take a look at the [request signing documentation](https://github.com/Viincenttt/MollieApi/blob/development/docs/24.-Request-signing.md).
+
 ### 🧪 Blazor Example Project
 Want to see the library in action? Check out the full-featured .NET Blazor example project, which demonstrates real-world usage of several APIs:
 * Payments
