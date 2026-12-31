@@ -35,7 +35,7 @@ namespace Mollie.Api.Client {
         public async Task<MollieResult<CustomerResponse>> UpdateCustomerAsync(
             string customerId, CustomerRequest request, CancellationToken cancellationToken = default) {
             ValidateRequiredUrlParameter(nameof(customerId), customerId);
-            return await PostAsync<CustomerResponse>(
+            return await PatchAsync<CustomerResponse>(
                 $"customers/{customerId}", request, cancellationToken: cancellationToken)
                 .ConfigureAwait(false);
         }
