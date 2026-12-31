@@ -3,6 +3,7 @@ using System.Net.Http;
 using System.Text;
 using Mollie.Api.Client;
 using Mollie.Api.Framework.Authentication.Abstract;
+using Mollie.Api.Framework.RequestSigning;
 using Polly;
 
 namespace Mollie.Api.Options {
@@ -64,6 +65,12 @@ namespace Mollie.Api.Options {
         public string? ProfileId { get; set; }
 
         /// <summary>
+        /// (Optional) Signs every request to the Mollie API. Requests are not signed unless this property is set.
+        /// Install the Mollie.Api.RequestSigning package to sign requests with a private key in PEM format.
+        /// </summary>
+        public IMollieRequestSigner? RequestSigner { get; set; }
+
+        /// <summary>
         /// (Optional) A custom secret manager that you can override to implement advanced multi-tenant scenario's
         /// </summary>
         public Type? CustomMollieSecretManager { get; private set; }
@@ -91,6 +98,7 @@ namespace Mollie.Api.Options {
             builder.Append($"{nameof(CustomUserAgent)} = {CustomUserAgent}, ");
             builder.Append($"{nameof(Testmode)} = {Testmode}, ");
             builder.Append($"{nameof(ProfileId)} = {ProfileId}, ");
+            builder.Append($"{nameof(RequestSigner)} = {RequestSigner?.GetType().Name}, ");
             builder.Append($"{nameof(CustomMollieSecretManager)} = {CustomMollieSecretManager}");
             return true;
         }
